@@ -1,0 +1,15 @@
+[project]
+name = "chm2md"
+version = "0.1.0"
+description = "Convert the CATIA V5 Automation help file (CHM) to AI-readable Markdown"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist"]
+
+[tool.setuptools]
+packages = ["chm2md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

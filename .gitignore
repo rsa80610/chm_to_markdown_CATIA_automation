@@ -1,0 +1,7 @@
+# Dassault Systemes copyright: never commit the help files or anything converted from them
+*.chm
+/output/
+
+__pycache__/
+.pytest_cache/
+.venv/
