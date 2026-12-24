@@ -122,11 +122,15 @@ Parameters keep the order used in the help file: type first, then name.
 
 ## Supported releases
 
-| Help file | Result |
-|---|---|
-| V5-6R2025, the verified file | Converts |
-| Other files with the same page layout, such as V5-6R2022 | Converts, with an "untested release" warning |
-| Older layouts, such as V5R19 and V5-6R2017 | Stops with an error |
+| Release | Status | Result |
+|---|---|---|
+| V5-6R2025 | ✅ Verified | Converts: 1,505 API types, 10,363 members, 516 guides. Covered by the automated tests |
+| V5-6R2022 | 🟡 Works, with a warning | Converts: 1,501 API types, 10,350 members, 510 guides. Passed the same content checks in a one-off run |
+| V5-6R2017 | ❌ Not supported | Stops with an error and writes nothing. Its API pages have an older layout |
+| V5R19 | ❌ Not supported | Stops with an error and writes nothing. Its API pages have an older layout |
+| Any other release | ⚪ Not tried | Converts with a warning if its layout matches, otherwise stops with an error |
+
+Only the exact V5-6R2025 file used in the tests converts without the "untested release" warning.
 
 The V5-6R2025 documentation can mention members that an older CATIA lacks. Compared with the older
 help files listed above, it also lacks about 57 members and 2 object types.
