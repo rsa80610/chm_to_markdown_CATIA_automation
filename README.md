@@ -1,5 +1,7 @@
 # chm2md
 
+**English** | [繁體中文](README.zh-TW.md)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-lightgrey.svg)
@@ -175,6 +177,9 @@ affected page. Please do not attach the help file or converted pages.
 2. Add a test that fails without your change.
 3. Make the change, and run the tests.
 4. In the pull request, say what changed and whether the tests on real help files ran or were skipped.
+
+When you change the README, update both `README.md` and `README.zh-TW.md`. If you can only update one,
+say so in the pull request.
 
 **Never commit Dassault Systèmes material**: no help files, converted output, or text copied from
 them. Test pages must be invented.
