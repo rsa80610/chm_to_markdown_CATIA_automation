@@ -146,6 +146,11 @@ def test_references_become_ref_links_only_when_the_target_exists(member):
     )
 
 
+def test_link_anchor_that_runs_on_into_the_sentence(member):
+    m = member("Sub Go()", "<script type=\"text/javascript\"> activateLinkAnchor('Other','#Size for more. ','Other.Size for more. ') </script>")
+    assert m.description == "[Other.Size for more.](ref:Other#Size)"
+
+
 def test_text_that_only_looks_like_a_tag_is_kept(member):
     assert member("Sub Go()", "Call &lt;b&gt; then <executable> now, 1 < 2.").description == (
         r"Call \<b> then \<executable> now, 1 < 2."

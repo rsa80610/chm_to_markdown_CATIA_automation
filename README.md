@@ -4,7 +4,7 @@ Converts the Dassault Systèmes CATIA V5 Automation help file (CHM) into Markdow
 search and quote. The design is in
 [docs/superpowers/specs](docs/superpowers/specs/2026-12-24-chm-to-markdown-design.md).
 
-**Status:** milestone 2 of 5. Extraction, the release check and the API parser work; there is no Markdown output yet.
+**Status:** milestone 3 of 5. The API reference can be written as Markdown, but there are no guides and no command line yet.
 
 ## Version limitation
 

@@ -272,7 +272,8 @@ class _TextReader:
 
     def _link(self, name, anchor, label):
         name = name or self.page_name
-        anchor = anchor.lstrip("#")
+        label = label.strip()
+        anchor = re.match(r"#?(\w*)", anchor)[1]  # some anchors run on into the sentence
         if name not in self.known or not label:
             return label
         return f"[{label}](ref:{name}{'#' + anchor if anchor else ''})"
