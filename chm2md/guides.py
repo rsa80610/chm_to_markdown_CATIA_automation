@@ -8,7 +8,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
 from markdownify import MarkdownConverter
 
-from chm2md.api_parser import STEM, ApiType
+from chm2md.api_parser import STEM, ApiType, ParseError
 from chm2md.object_tree import OBJECTS, is_tree, picture, render_tree
 
 ONLINE = "online"
@@ -80,6 +80,8 @@ class _Site:
                 continue
             stem = p.stem.lower()
             macro = macros.get((rel.split("/")[0], stem.removesuffix("source"))) if stem.endswith("source") else None
+            if macro and not _is_only_code(p):
+                macro = None
             if not macro:
                 self.pages[rel] = f"guides/{posixpath.splitext(rel)[0]}.md"
             self.targets[rel.lower()] = macro or self.pages[rel]
@@ -234,7 +236,7 @@ class _Page:
             args = [x.strip() for x in re.findall(r"'([^']*)'", call[1])] if call else []
             label = args[2] if len(args) > 2 else OBJECTS.get(name)
             if not label:
-                raise ValueError(f"{self.source}: no text known for diagram picture {name!r}")
+                raise ParseError(f"{self.source}: no text known for diagram picture {name!r}")
             target = self._link_target(a) if a else None
             target = target or self._api_target(label)
             return label, f"[{label}]({target})" if target else label
@@ -339,6 +341,13 @@ class _Page:
     @staticmethod
     def _markdown(tag):
         return re.sub(r"\[\s*\]", "", MARKDOWN.convert_soup(tag))
+
+
+def _is_only_code(path):
+    soup = BeautifulSoup(path.read_text("cp1252"), "lxml")
+    for tag in soup(["head", "pre"]):
+        tag.decompose()
+    return not soup.get_text(strip=True)
 
 
 def _text(tag):

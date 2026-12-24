@@ -73,7 +73,7 @@ def _front_matter(t, release):
 
 
 def _member(m: Member):
-    described = [p for p in m.params if p.description]
+    described = [p for p in m.params if p.description or not p.type]  # the signature shows the rest
     return [
         f"### {m.name}",
         f"```vb\n{m.signature}\n```",

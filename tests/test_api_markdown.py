@@ -146,3 +146,11 @@ def test_members_tsv(tmp_path):
         "Demo\tGo\tSub\tSub Go(Mode iMode, long iN)\tGoes.\tapi/DemoItf/Demo.md\n"
         "AnyObject\tName\tProperty\tProperty Name As CATBSTR\tThe name.\tapi/System/AnyObject.md\n"
     )
+
+
+def test_parameter_known_only_from_the_text_is_listed(tmp_path):
+    params = [Param("long", "iA", ""), Param("", "oB", "")]
+    member = Member("Get", "Func", "Func Get(long iA) As boolean", "boolean", "", "", params)
+    write_api({"Box": ApiType("Box", "object", "DemoItf", "x/Box.htm", [], members=[member])}, tmp_path, "V5-TEST")
+    page = (tmp_path / "api/DemoItf/Box.md").read_text("utf-8")
+    assert "**Parameters:**\n- `oB`\n" in page

@@ -4,8 +4,21 @@ Converts the Dassault Systèmes CATIA V5 Automation help file (CHM) into Markdow
 search and quote. The design is in
 [docs/superpowers/specs](docs/superpowers/specs/2026-12-24-chm-to-markdown-design.md).
 
-**Status:** milestone 4 of 5. The API reference, guides, images and sample macros can be written, but there
-is no index and no command line yet.
+## Usage
+
+    pip install .
+    python -m chm2md V5Automation-V5-6R2025.chm -o output
+
+This takes about a minute. The output folder must be empty or not exist yet. Start at
+`output/INDEX.md`; it explains how to look things up.
+
+| Output | Content |
+|---|---|
+| `INDEX.md` | Lookup guide, and lists of all types, guides and samples |
+| `members.tsv` | One row per method or property: object, signature, summary, file |
+| `api/<Framework>/<Object>.md` | One page per type, one heading per member |
+| `guides/<Section>/<Page>.md` | Articles, use cases, object trees, settings and release news |
+| `samples/<Section>/` | Sample macros |
 
 ## Version limitation
 

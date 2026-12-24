@@ -46,7 +46,7 @@ def test_every_page_is_written_skipped_or_covered_by_its_macro(golden, output, p
     skipped = [s for s in missing if posixpath.basename(s).split(".")[0] in SKIPPED]
     covered = [s for s in missing if re.sub(r"source\.html?$", "", posixpath.basename(s).lower()) in macros]
     assert sorted(skipped + covered) == sorted(missing)
-    assert (len(sources), len(skipped), len(covered)) == (674, 6, 153)
+    assert (len(sources), len(skipped), len(covered)) == (674, 6, 152)
 
 
 def test_every_macro_is_copied(output):

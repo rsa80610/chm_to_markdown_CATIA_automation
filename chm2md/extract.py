@@ -1,5 +1,6 @@
 """Extract a CHM and check that it is a release this converter supports."""
 import hashlib
+import re
 import shutil
 import subprocess
 import warnings
@@ -47,11 +48,11 @@ def extract(chm: Path, dest: Path) -> None:
         raise ExtractError(f"hh.exe extracted no CATIA Automation reference from {chm}")
 
 
-def check_release(chm: Path, extracted: Path) -> None:
-    """Accept the golden file, warn on other files with its layout, refuse older layouts."""
+def check_release(chm: Path, extracted: Path) -> str:
+    """Return the release. Accept the golden file, warn on others with its layout, refuse older layouts."""
     with Path(chm).open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() == GOLDEN_SHA256:
-            return
+            return GOLDEN_RELEASE
     page = next(Path(extracted).glob("generated/interfaces/*/interface_*.htm"), None)
     if page is None or b"id='maindesc'" not in page.read_bytes():
         raise UnsupportedRelease(
@@ -62,3 +63,6 @@ def check_release(chm: Path, extracted: Path) -> None:
         f"{chm} is an untested release: this converter is only verified on {GOLDEN_RELEASE}.",
         stacklevel=2,
     )
+    # The pages do not state their release reliably, so take it from the file name.
+    named = re.search(r"V5(?:-6)?R\d+", Path(chm).stem)
+    return named[0] if named else "unknown"

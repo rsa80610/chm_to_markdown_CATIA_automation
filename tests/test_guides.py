@@ -1,7 +1,7 @@
 """Guide conversion on invented pages that copy the layouts of the real ones."""
 import pytest
 
-from chm2md.api_parser import ApiType, Member
+from chm2md.api_parser import ApiType, Member, ParseError
 from chm2md.guides import write_guides
 
 OBJ = "../CAAScrAutomationImages/images/"
@@ -99,7 +99,7 @@ def test_links(convert):
         f"{idl('Tool')}Tool</a>, {idl('Tool', 'Run')}Run</a>, {idl('Tool', 'MethodIndex')}Methods</a>, {idl('Gone')}Gone</a>, "
         "<a href='../Two/Other.htm#Step1'>other</a>, <a href='macros/M.CATScript'>macro</a>, <a href='MSource.htm'>source</a>, "
         "<a href='samples/A.CATPart'>part</a>, <a href='http://x.org/a'>web</a>, <a href='#Step'>step</a>",
-        **{"Two/Other.htm": other, "Sec/macros/M.CATScript": "a", "Sec/MSource.htm": other},
+        **{"Two/Other.htm": other, "Sec/macros/M.CATScript": "a", "Sec/MSource.htm": "<pre>a</pre>"},
     )
     assert text == (
         "[Tool](../../api/DemoItf/Tool.md), [Run](../../api/DemoItf/Tool.md#run), [Methods](../../api/DemoItf/Tool.md#methods), "
@@ -199,7 +199,7 @@ def test_tree_columns_hang_from_the_row_above_and_link_to_other_diagrams(convert
 
 
 def test_unknown_tree_picture_fails_loudly(convert):
-    with pytest.raises(ValueError, match="mystery"):
+    with pytest.raises(ParseError, match="mystery"):
         body(convert, f"<table><tr><td>{row('Root')}{row('parchild', 'mystery')}</td></tr></table>")
 
 
@@ -245,3 +245,9 @@ def test_heading_with_only_an_image_keeps_the_image(convert):
 
 def test_hash_signs_in_text_are_not_headings(convert):
     assert body(convert, "<p>####### <br># BOX #<br>#1 a#b</p>").splitlines()[1].strip() == "\\# BOX \\#"
+
+
+def test_source_page_with_an_explanation_is_kept(convert):
+    page = "<html><head><title>T</title></head><body><p>Read this</p><pre>x = 1</pre></body></html>"
+    read = convert({"Sec/macros/M.CATScript": "x = 1", "Sec/MSource.htm": page})
+    assert "Read this" in read("guides/Sec/MSource.md")

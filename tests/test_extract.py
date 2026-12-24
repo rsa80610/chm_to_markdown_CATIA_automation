@@ -20,7 +20,7 @@ def test_golden_file_extracts_completely_without_warning(tmp_path, recwarn):
     # hh.exe silently extracts nothing if it is given a path with a space.
     dest = tmp_path / "out put 測試"
     extract(chm, dest)
-    check_release(chm, dest)
+    assert check_release(chm, dest) == "V5-6R2025"
     assert not recwarn.list
     assert len([p for p in dest.rglob("*") if p.is_file()]) == 3919
     assert len(list(dest.glob("generated/interfaces/*/interface_*.htm"))) == 1165
@@ -30,7 +30,7 @@ def test_same_layout_release_converts_with_warning(tmp_path):
     chm = real_chm("V5-6R2022")
     extract(chm, tmp_path / "out")
     with pytest.warns(UserWarning, match="untested release"):
-        check_release(chm, tmp_path / "out")
+        assert check_release(chm, tmp_path / "out") == "V5-6R2022"
 
 
 @pytest.mark.parametrize("release", ["V5R19", "V5-6R2017"])
@@ -47,7 +47,7 @@ def test_layout_check_without_real_files(tmp_path):
     new = page_tree(tmp_path / "new", "<section id='maindesc'>Demo</section>")
     old = page_tree(tmp_path / "old", "<h1>Demo<font size=-1> (Object)</font></h1>")
     with pytest.warns(UserWarning, match="untested release"):
-        check_release(other, new)
+        assert check_release(other, new) == "unknown"
     with pytest.raises(UnsupportedRelease):
         check_release(other, old)
 
