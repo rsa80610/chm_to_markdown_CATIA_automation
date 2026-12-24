@@ -3,22 +3,10 @@
 Tests on real help files are skipped when the CHMs are absent. They are looked up in the
 folder above the repo, or in the folder named by the CATIA_CHM_DIR environment variable.
 """
-import os
-from pathlib import Path
-
 import pytest
 
 from chm2md.extract import ExtractError, UnsupportedRelease, check_release, extract
-
-CHM_DIR = Path(os.environ.get("CATIA_CHM_DIR", Path(__file__).parents[2]))
-
-
-def real_chm(release):
-    chm = CHM_DIR / f"V5Automation-{release}.chm"
-    if not chm.is_file():
-        pytest.skip(f"{chm} not available")
-    return chm
-
+from conftest import real_chm
 
 def page_tree(root, page):
     folder = root / "generated/interfaces/DemoInterfaces"

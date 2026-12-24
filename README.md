@@ -4,7 +4,7 @@ Converts the Dassault Systèmes CATIA V5 Automation help file (CHM) into Markdow
 search and quote. The design is in
 [docs/superpowers/specs](docs/superpowers/specs/2026-12-24-chm-to-markdown-design.md).
 
-**Status:** milestone 1 of 5. Extraction and the release check work; there is no Markdown output yet.
+**Status:** milestone 2 of 5. Extraction, the release check and the API parser work; there is no Markdown output yet.
 
 ## Version limitation
 
@@ -26,10 +26,11 @@ Windows (extraction uses its built-in `hh.exe`) and Python 3.11 or later.
 ## Tests
 
     pip install -e .[test]
-    pytest -n 4
+    pytest -n 3
 
 Tests on real help files look for `V5Automation-<release>.chm` in the folder above the repo, or in
-`CATIA_CHM_DIR`, and are skipped if absent.
+`CATIA_CHM_DIR`, and are skipped if absent. The extracted V5-6R2025 file is kept in
+`.pytest_cache` (git-ignored) so later runs are fast.
 
 ## Copyright
 

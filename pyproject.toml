@@ -13,3 +13,5 @@ packages = ["chm2md"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# Keeps tests that share one slow parse on one worker when run with -n.
+addopts = "--dist loadgroup"
